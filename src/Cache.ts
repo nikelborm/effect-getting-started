@@ -1,19 +1,12 @@
-import { Cache, Console, Context, Effect, Layer } from "effect";
+import { Cache, Console, Effect } from "effect";
 
-const make = Cache.make({
+const myCache = Cache.make({
   capacity: globalThis.Number.MAX_SAFE_INTEGER,
   timeToLive: globalThis.Infinity,
   lookup: (key: number) => Effect.sleep(2000).pipe(Effect.andThen(key * 10)),
 });
 
-export class CacheApi extends Context.Tag("CacheApi")<
-  CacheApi,
-  Effect.Effect.Success<typeof make>
->() {
-  static readonly Live = Layer.effect(this, make);
-}
-
-const main = CacheApi.pipe(
+const main = myCache.pipe(
   Effect.flatMap((cache) =>
     Effect.gen(function* () {
       const time = Date.now();
@@ -21,8 +14,7 @@ const main = CacheApi.pipe(
       yield* Console.log("Time:", Date.now() - time, "ms");
       return value;
     }).pipe(Effect.repeat({ times: 10 }))
-  ),
-  Effect.provide(CacheApi.Live)
+  )
 );
 
 Effect.runPromise(main);
