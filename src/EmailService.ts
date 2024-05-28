@@ -1,25 +1,19 @@
-import { Config, ConfigError, Context, Effect, Layer } from "effect";
+import { Config, Context, Effect, Layer } from "effect";
 
-export interface EmailService {
+const make = {
   /**
    * Send an email with the given `message` as content.
    */
-  readonly sendEmail: (
-    message: string
-  ) => Effect.Effect<string, ConfigError.ConfigError>;
-}
+  sendEmail: (message: string) =>
+    Effect.gen(function* (_) {
+      const from = yield* _(Config.string("SENDER"));
+      return `Send "${message}" from "${from}"`;
+    }),
+};
 
-export const EmailService = Context.GenericTag<EmailService>("@app/EmailService");
-
-export const EmailServiceLive = Layer.effect(
+export class EmailService extends Context.Tag("EmailService")<
   EmailService,
-  Effect.gen(function* (_) {
-    const sendEmail: EmailService["sendEmail"] = (message) =>
-      Effect.gen(function* (_) {
-        const from = yield* _(Config.string("SENDER"));
-        return `Send "${message}" from "${from}"`;
-      });
-
-    return EmailService.of({ sendEmail });
-  })
-);
+  typeof make
+>() {
+  static readonly Live = Layer.succeed(this, make).pipe(Layer.orDie);
+}

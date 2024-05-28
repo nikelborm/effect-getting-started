@@ -10,7 +10,7 @@ class ClientError extends Data.TaggedError("ClientError")<{
 }> {}
 
 const make = (options: ClientOptions) =>
-  Http.client.fetchOk().pipe(
+  Http.client.fetchOk.pipe(
     Http.client.mapRequest(
       flow(Http.request.prependUrl(options.baseUrl), Http.request.acceptJson)
     ),

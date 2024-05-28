@@ -1,4 +1,4 @@
-import { Data, Effect, Option, ReadonlyArray, flow } from "effect";
+import { Array, Data, Effect, Option, flow } from "effect";
 import * as NodeHtmlParser from "node-html-parser";
 
 class ParsedElementError extends Data.TaggedError("ParsedElementError")<{
@@ -12,9 +12,7 @@ export class ParsedElement extends Data.TaggedClass("Person")<{
     return Effect.try({
       try: () => this.element.querySelectorAll(selector),
       catch: (error) => new ParsedElementError({ error }),
-    }).pipe(
-      Effect.map(ReadonlyArray.map((element) => new ParsedElement({ element })))
-    );
+    }).pipe(Effect.map(Array.map((element) => new ParsedElement({ element }))));
   }
 
   querySelector(selector: string) {

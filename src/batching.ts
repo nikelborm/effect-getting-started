@@ -18,18 +18,18 @@ class PokemonClientError extends Data.TaggedError("PokemonClientError")<{
   error: unknown;
 }> {}
 
-class Pokemon extends Schema.Class<Pokemon>()({
-  name: Schema.string,
-  types: Schema.struct({ type: Schema.struct({ name: Schema.string }) }).pipe(
-    Schema.nonEmptyArray
+class Pokemon extends Schema.Class<Pokemon>("Pokemon")({
+  name: Schema.String,
+  types: Schema.Struct({ type: Schema.Struct({ name: Schema.String }) }).pipe(
+    Schema.NonEmptyArray
   ),
 }) {}
 
-class Type extends Schema.Class<Type>()({
-  name: Schema.string,
+class Type extends Schema.Class<Type>("Type")({
+  name: Schema.String,
 }) {}
 
-const client = Http.client.fetchOk().pipe(
+const client = Http.client.fetchOk.pipe(
   Http.client.mapRequest(
     flow(
       Http.request.prependUrl("https://pokeapi.co/api/v2"),
@@ -43,8 +43,8 @@ const client = Http.client.fetchOk().pipe(
 );
 
 class GetPokemon extends Request.TaggedClass("GetPokemon")<
-  PokemonClientError,
   Pokemon,
+  PokemonClientError,
   { readonly id: number }
 > {}
 
@@ -65,8 +65,8 @@ const getPokemon = (id: number) =>
   Effect.request(new GetPokemon({ id }), GetPokemonResolver);
 
 class GetType extends Request.TaggedClass("GetType")<
-  PokemonClientError,
   Type,
+  PokemonClientError,
   { readonly name: string }
 > {}
 

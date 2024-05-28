@@ -1,7 +1,7 @@
 import { main } from "./Core.js";
-import { runPromise } from "./Runtime.js";
+import { CustomRuntime } from "./Runtime.js";
 
-runPromise(main)
+CustomRuntime.runPromise(main)
   .then(console.log)
   .catch((defect) => {
     console.error(defect);

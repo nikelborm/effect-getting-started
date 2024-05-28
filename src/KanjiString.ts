@@ -4,7 +4,7 @@ import { isKanji } from "wanakana";
 
 type KanjiString = string & Brand.Brand<"KanjiString">;
 
-const KanjiString = Schema.string.pipe(
+const KanjiString = Schema.String.pipe(
   Schema.fromBrand(
     Brand.refined<KanjiString>(isKanji, (src) =>
       Brand.error(`String "${src}" is not a valid kanji`)

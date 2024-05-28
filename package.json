@@ -21,10 +21,10 @@
     "vitest": "^1.1.0"
   },
   "dependencies": {
-    "@effect/platform": "^0.46.3",
-    "@effect/platform-node": "^0.44.11",
-    "@effect/schema": "^0.63.2",
-    "effect": "2.4.1",
+    "@effect/platform": "^0.55.1",
+    "@effect/platform-node": "^0.51.1",
+    "@effect/schema": "^0.67.14",
+    "effect": "3.2.5",
     "gunzip-file": "^0.1.1",
     "node-html-parser": "^6.1.12",
     "wanakana": "^5.3.1",

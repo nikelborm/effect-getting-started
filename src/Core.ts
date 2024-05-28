@@ -13,11 +13,5 @@ const program = Effect.gen(function* (_) {
 }).pipe(Logger.withMinimumLogLevel(LogLevel.Info));
 
 export const main = program.pipe(
-  Effect.catchTags({
-    Unsupported: (error) => Console.error(error.message),
-    InvalidData: (error) => Console.error(error.message),
-    MissingData: (error) => Console.error(error.message),
-    SourceUnavailable: (error) => Console.error(error.message),
-  }),
   Effect.catchAll(() => Console.error("Some error!"))
 );

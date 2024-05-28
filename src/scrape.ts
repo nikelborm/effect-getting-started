@@ -1,12 +1,4 @@
-import {
-  Console,
-  Effect,
-  Layer,
-  ReadonlyArray,
-  String,
-  flow,
-  pipe,
-} from "effect";
+import { Array, Console, Effect, Layer, String, flow, pipe } from "effect";
 import * as HtmlParser from "./HtmlParser.js";
 import * as ParsedElement from "./ParsedElement.js";
 import * as Scraper from "./Scraper.js";
@@ -56,9 +48,7 @@ const fetchUrl = (word: string) =>
           kanji: extractKanji(element),
         })
       ),
-      Effect.map(({ furigana, kanji }) =>
-        pipe(kanji, ReadonlyArray.zip(furigana))
-      )
+      Effect.map(({ furigana, kanji }) => pipe(kanji, Array.zip(furigana)))
     );
   });
 
