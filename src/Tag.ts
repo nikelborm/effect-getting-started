@@ -9,17 +9,19 @@ export class TagWithContext extends Context.Tag("TagWithContext")<
   Service
 >() {}
 
+/// Requires `flatMap`
+///
 /// 👇 `Effect.Effect<void, never, TagWithContext>`
 const programWithContext = TagWithContext.pipe(
   Effect.flatMap((service) => service.print("Hello World"))
 );
 
 export class TagWithEffect extends Effect.Tag("TagWithEffect")<
-  TagWithContext,
+  TagWithEffect,
   Service
 >() {}
 
 /// Call `print` directly without `flatMap`
 ///
-/// 👇 `Effect.Effect<void, never, TagWithContext>`
+/// 👇 `Effect.Effect<void, never, TagWithEffect>`
 const programWithEffect = TagWithEffect.print("Hello World");
