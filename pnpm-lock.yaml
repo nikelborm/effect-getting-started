@@ -7,16 +7,16 @@ settings:
 dependencies:
   '@effect/platform':
     specifier: ^0.55.1
-    version: 0.55.1(@effect/schema@0.67.14)(effect@3.2.5)
+    version: 0.55.1(@effect/schema@0.67.14)(effect@3.20.0)
   '@effect/platform-node':
     specifier: ^0.51.1
-    version: 0.51.1(@effect/platform@0.55.1)(effect@3.2.5)
+    version: 0.51.1(@effect/platform@0.55.1)(effect@3.20.0)
   '@effect/schema':
     specifier: ^0.67.14
-    version: 0.67.14(effect@3.2.5)
+    version: 0.67.14(effect@3.20.0)
   effect:
-    specifier: 3.2.5
-    version: 3.2.5
+    specifier: 3.20.0
+    version: 3.20.0
   gunzip-file:
     specifier: ^0.1.1
     version: 0.1.1
@@ -49,27 +49,27 @@ devDependencies:
 
 packages:
 
-  /@effect/platform-node-shared@0.6.1(@effect/platform@0.55.1)(effect@3.2.5):
+  /@effect/platform-node-shared@0.6.1(@effect/platform@0.55.1)(effect@3.20.0):
     resolution: {integrity: sha512-Fde2hkm1Fmbq4AkGckAkd6v4FOMcnWqLJ7FQDjZBVpIdBViCv7rc8s6UkWbMvHuMBdHqOP09HSPTlwvQHr1iaQ==}
     peerDependencies:
       '@effect/platform': ^0.55.1
       effect: ^3.2.5
     dependencies:
-      '@effect/platform': 0.55.1(@effect/schema@0.67.14)(effect@3.2.5)
+      '@effect/platform': 0.55.1(@effect/schema@0.67.14)(effect@3.20.0)
       '@parcel/watcher': 2.4.1
-      effect: 3.2.5
+      effect: 3.20.0
       multipasta: 0.2.1
     dev: false
 
-  /@effect/platform-node@0.51.1(@effect/platform@0.55.1)(effect@3.2.5):
+  /@effect/platform-node@0.51.1(@effect/platform@0.55.1)(effect@3.20.0):
     resolution: {integrity: sha512-W64FnR3JIL72NCA/CQkOHwS3QILnryY38BL3yyrzWe0BZdaZZfdAtr3cMUgg8KnTUS6prNEBBPX56NchTRlgrg==}
     peerDependencies:
       '@effect/platform': ^0.55.1
       effect: ^3.2.5
     dependencies:
-      '@effect/platform': 0.55.1(@effect/schema@0.67.14)(effect@3.2.5)
-      '@effect/platform-node-shared': 0.6.1(@effect/platform@0.55.1)(effect@3.2.5)
-      effect: 3.2.5
+      '@effect/platform': 0.55.1(@effect/schema@0.67.14)(effect@3.20.0)
+      '@effect/platform-node-shared': 0.6.1(@effect/platform@0.55.1)(effect@3.20.0)
+      effect: 3.20.0
       mime: 3.0.0
       undici: 6.18.1
       ws: 8.17.0
@@ -78,25 +78,25 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@effect/platform@0.55.1(@effect/schema@0.67.14)(effect@3.2.5):
+  /@effect/platform@0.55.1(@effect/schema@0.67.14)(effect@3.20.0):
     resolution: {integrity: sha512-m6Zr0+xKJVmxx4ir86YiPL9Zbb4jYB5s6f926XFVSJgjT4KdOXU44I8FPtewJe5tHTm2wtSkSx1BkDp4VYnaSg==}
     peerDependencies:
       '@effect/schema': ^0.67.14
       effect: ^3.2.5
     dependencies:
-      '@effect/schema': 0.67.14(effect@3.2.5)
-      effect: 3.2.5
+      '@effect/schema': 0.67.14(effect@3.20.0)
+      effect: 3.20.0
       find-my-way-ts: 0.1.2
       multipasta: 0.2.1
       path-browserify: 1.0.1
     dev: false
 
-  /@effect/schema@0.67.14(effect@3.2.5):
+  /@effect/schema@0.67.14(effect@3.20.0):
     resolution: {integrity: sha512-JN3UUErMgzGV9UNI/B6gRVzJ4dyZZuy7dN1D0skm9L/0J+LP9c74ucJ8XQt8nTUmmBWSl9EnNF+BYugem3Ehug==}
     peerDependencies:
       effect: ^3.2.5
     dependencies:
-      effect: 3.2.5
+      effect: 3.20.0
       fast-check: 3.19.0
     dev: false
 
@@ -557,6 +557,10 @@ packages:
     resolution: {integrity: sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA==}
     dev: true
 
+  /@standard-schema/spec@1.1.0:
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+    dev: false
+
   /@types/node@20.9.0:
     resolution: {integrity: sha512-nekiGu2NDb1BcVofVcEKMIwzlx4NjHlcjhoxxKBNLtz15Y1z7MYf549DFvkHSId02Ax6kGwWntIBPC3l/JZcmw==}
     dependencies:
@@ -737,8 +741,11 @@ packages:
       domhandler: 5.0.3
     dev: false
 
-  /effect@3.2.5:
-    resolution: {integrity: sha512-Qs/NAX2s/ClRATbiImc4IuzzAs+1RaFzZm7zRx9NKmLFnIeCC+h2LwkrOuprG3PsDM+g1IfPEFWvVbTSDKPnFA==}
+  /effect@3.20.0:
+    resolution: {integrity: sha512-qMLfDJscrNG8p/aw+IkT9W7fgj50Z4wG5bLBy0Txsxz8iUHjDIkOgO3SV0WZfnQbNG2VJYb0b+rDLMrhM4+Krw==}
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      fast-check: 3.23.2
     dev: false
 
   /entities@4.5.0:
@@ -794,6 +801,13 @@ packages:
 
   /fast-check@3.19.0:
     resolution: {integrity: sha512-CO2JX/8/PT9bDGO1iXa5h5ey1skaKI1dvecERyhH4pp3PGjwd3KIjMAXEg79Ps9nclsdt4oPbfqiAnLU0EwrAQ==}
+    engines: {node: '>=8.0.0'}
+    dependencies:
+      pure-rand: 6.1.0
+    dev: false
+
+  /fast-check@3.23.2:
+    resolution: {integrity: sha512-h5+1OzzfCC3Ef7VbtKdcv7zsstUQwUDlYpUTvjeUsJAssPgLn7QzbboPtL5ro04Mq0rPOsMzl7q5hIbRs2wD1A==}
     engines: {node: '>=8.0.0'}
     dependencies:
       pure-rand: 6.1.0
