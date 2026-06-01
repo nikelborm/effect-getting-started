@@ -19,7 +19,7 @@
     "@types/node": "^20.9.0",
     "tsx": "^4.7.1",
     "typescript": "^5.2.2",
-    "vitest": "^1.1.0"
+    "vitest": "^4.1.0"
   },
   "dependencies": {
     "@effect/platform": "^0.55.1",
